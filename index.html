@@ -10,22 +10,25 @@
 
 <body>
     <main id="app">
-        <!-- Instruções visíveis, ao lado do jogo (pedido da Prof.ª Diana e do Prof. João, 3/12).
-             São texto verdadeiro: leem-se no ecrã, aumentam com o zoom e o leitor de ecrã lê-as. -->
+        <!-- Instruções visíveis, ao lado do jogo (pedido da Prof.ª Diana e do Prof. João, 3/12),
+             no estilo do painel de instruções da ubbu (fundo escuro, passos numerados).
+             São texto verdadeiro: leem-se no ecrã, aumentam com o zoom e o leitor de ecrã lê-as.
+             Os ícones são só para quem vê (aria-hidden): o texto diz sempre o nome do botão,
+             ao contrário do painel da ubbu, que usa só emojis (▶️, ❌). -->
         <aside id="instrucoes" aria-label="Instruções">
             <h1>A planta a crescer</h1>
-            <p class="objetivo">Objetivo: ajudar o robô a fazer crescer uma flor cor-de-rosa num vaso.</p>
+            <p class="objetivo">O robô tem de fazer crescer uma flor cor-de-rosa num vaso.</p>
             <ol>
-                <li>Carrega nos vasos pela ordem certa. Cada vaso é um passo.</li>
-                <li>Se te enganares, carrega no caixote do lixo para tirar o último passo.</li>
-                <li>Quando os três passos estiverem escolhidos, carrega no botão com a seta, em cima à direita, para o robô experimentar.</li>
+                <li>Carrega nos vasos que estão no tapete, pela ordem certa. Cada vaso é um passo.</li>
+                <li>Se te enganares, carrega no caixote do lixo <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#3cc3c9"/><path d="M8 9h8v9H8zM7 7h10v1.5H7zM10.5 5.5h3V7h-3z" fill="#fff"/></svg> para tirar o último passo.</li>
+                <li>Quando os três passos estiverem escolhidos, carrega no botão com a seta <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#3d9cf0"/><path d="M9.5 7v10l8-5z" fill="#fff"/></svg> para o robô experimentar.</li>
             </ol>
-            <p>Para ouvir o objetivo, carrega no altifalante, no ecrã do robô. Para desligar a música, carrega na nota musical, em cima à esquerda.</p>
+            <p class="ajuda">Para ouvir o objetivo, carrega no altifalante <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#3cc3c9"/><path d="M6 10h3l4-3.5v11L9 14H6z" fill="#fff"/><path d="M15.5 9a4 4 0 0 1 0 6" stroke="#fff" stroke-width="1.6" fill="none"/></svg>. Para desligar a música, carrega na nota musical <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#3cc3c9"/><path d="M10 7.5l6-1.5v8.2a2 2 0 1 1-1.4-1.9V8.2l-3.2.8v6.2a2 2 0 1 1-1.4-1.9z" fill="#fff"/></svg>.</p>
             <h2>Teclado</h2>
             <ul>
-                <li><kbd>Tab</kbd>: passar para o botão seguinte</li>
-                <li><kbd>Espaço</kbd> ou <kbd>Enter</kbd>: escolher</li>
-                <li><kbd>Delete</kbd> ou <kbd>Backspace</kbd>: tirar o último passo</li>
+                <li><kbd>Tab</kbd> passar para o botão seguinte</li>
+                <li><kbd>Espaço</kbd> ou <kbd>Enter</kbd> escolher</li>
+                <li><kbd>Delete</kbd> ou <kbd>Backspace</kbd> tirar o último passo</li>
             </ul>
         </aside>
 
