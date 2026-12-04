@@ -70,17 +70,26 @@ export function moverBotao (botao, sitio) {
 // a carregar num botão perdiam-se, porque o VoiceOver ainda estava a ler o botão.
 // Limpa primeiro a zona, para o leitor de ecrã reparar na mudança mesmo que a frase seja igual.
 // Só fica uma frase à espera de cada vez: se chegar outra, a anterior é esquecida.
+// Passados 10 segundos, a frase sai da zona. Assim, quem lê a página com as setas (NVDA)
+// não encontra lá frases antigas, como «Música desligada» (reunião de 3/12).
+const TEMPO_NA_ZONA = 10000;
 let espera;
+let limpeza;
 export function anunciar (texto, daquiA = 1000) {
     const zona = document.getElementById('mensagens');
     zona.textContent = '';
     clearTimeout(espera);
-    espera = setTimeout(() => { zona.textContent = texto; }, daquiA);
+    clearTimeout(limpeza);
+    espera = setTimeout(() => {
+        zona.textContent = texto;
+        limpeza = setTimeout(() => { zona.textContent = ''; }, TEMPO_NA_ZONA);
+    }, daquiA);
 }
 
 // Esquece a frase que estiver à espera na zona de mensagens.
 function esquecerMensagem () {
     clearTimeout(espera);
+    clearTimeout(limpeza);
     document.getElementById('mensagens').textContent = '';
 }
 

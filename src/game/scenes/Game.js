@@ -77,11 +77,26 @@ export class Game extends Scene {
         this.botaoRecomecar = criarBotao('grupo-controlos', TEXTOS.botoes.recomecar, SITIOS.recomecar, () => this.recomecar());
         this.botaoRecomecar.hidden = true;
 
+        // Atalho: Delete ou Backspace tira o último passo, sem procurar o caixote
+        // (sugestão da Prof.ª Diana e do Prof. João, 3/12). O leitor de ecrã diz o atalho no botão.
+        [this.botaoApagar, this.botaoApagar.gemeo].forEach((b) => b.setAttribute('aria-keyshortcuts', 'Delete Backspace'));
+        window.addEventListener('keydown', (tecla) => {
+            const atalho = (tecla.key === 'Delete' || tecla.key === 'Backspace');
+            if (!atalho || tecla.repeat || tecla.ctrlKey || tecla.metaKey || tecla.altKey) return;
+            tecla.preventDefault();
+            this.apagarUltimo(true);
+        });
+
+        // O canvas fica escondido do leitor de ecrã: tudo o que lá está desenhado já tem
+        // um botão com nome por cima. Sem isto, o NVDA dizia «em branco, clicável» (reunião de 3/12).
+        this.game.canvas.setAttribute('aria-hidden', 'true');
+
         // --- Som ---
         // Os browsers só deixam tocar som depois de a pessoa carregar em alguma coisa.
         // O Phaser trata disso; esta linha é uma segurança para os leitores de ecrã,
         // que às vezes só enviam um "click".
-        document.body.addEventListener('click', () => this.sound.context?.resume());
+        // Fica na janela e não no <body>: no <body>, o NVDA dizia «clicável» em toda a página.
+        window.addEventListener('click', () => this.sound.context?.resume());
         this.musica = this.sound.add('musica', { loop: true, volume: VOLUME_DA_MUSICA });
         this.musica.play();
 
@@ -121,7 +136,9 @@ export class Game extends Scene {
 
     // ---------- A criança tira um vaso de um passo ----------
 
-    tirar (i) {
+    // ondeDizer = botão que recebe a frase «Tiraste…» (usado no atalho do teclado).
+    // Sem ele, a frase vai para o botão que tem o foco.
+    tirar (i, ondeDizer = null) {
         if (this.aVerificar || this.ganhou) return;
         const vaso = this.passos[i];
         if (!vaso) {
@@ -141,15 +158,21 @@ export class Game extends Scene {
 
         vaso.botao.hidden = false;
         this.atualizar();
-        dizer(TEXTOS.tiraste(vaso.nome, i + 1));
+        const frase = TEXTOS.tiraste(vaso.nome, i + 1);
+        if (ondeDizer) focarComFrase(ondeDizer, frase);
+        else dizer(frase);
     }
 
-    apagarUltimo () {
+    // porAtalho = true quando vem da tecla Delete ou Backspace: o foco vai para o botão Apagar,
+    // para a criança ouvir o que tirou e poder continuar a apagar dali.
+    apagarUltimo (porAtalho = false) {
+        if (this.aVerificar || this.ganhou) return;
         if (this.passos.length === 0) {
-            dizer(TEXTOS.nadaParaApagar);
+            if (porAtalho) focarComFrase(this.botaoApagar, TEXTOS.nadaParaApagar);
+            else dizer(TEXTOS.nadaParaApagar);
             return;
         }
-        this.tirar(this.passos.length - 1);
+        this.tirar(this.passos.length - 1, porAtalho ? this.botaoApagar : null);
     }
 
     // ---------- O robô verifica os passos ----------

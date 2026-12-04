@@ -10,13 +10,24 @@
 
 <body>
     <main id="app">
-        <!-- Título e instruções. Não se veem no ecrã: são só para o leitor de ecrã. -->
-        <h1 class="so-leitor">Jogo do robô: a planta a crescer</h1>
-        <p class="so-leitor">
-            Ajuda o robô a fazer crescer uma flor. Cada vaso do tapete é um passo.
-            Escolhe os três passos pela ordem certa e depois carrega em Executar.
-            Usa a tecla Tab para passar de um botão para outro, e Espaço ou Enter para escolher.
-        </p>
+        <!-- Instruções visíveis, ao lado do jogo (pedido da Prof.ª Diana e do Prof. João, 3/12).
+             São texto verdadeiro: leem-se no ecrã, aumentam com o zoom e o leitor de ecrã lê-as. -->
+        <aside id="instrucoes" aria-label="Instruções">
+            <h1>A planta a crescer</h1>
+            <p class="objetivo">Objetivo: ajudar o robô a fazer crescer uma flor cor-de-rosa num vaso.</p>
+            <ol>
+                <li>Carrega nos vasos pela ordem certa. Cada vaso é um passo.</li>
+                <li>Se te enganares, carrega no caixote do lixo para tirar o último passo.</li>
+                <li>Quando os três passos estiverem escolhidos, carrega no botão com a seta, em cima à direita, para o robô experimentar.</li>
+            </ol>
+            <p>Para ouvir o objetivo, carrega no altifalante, no ecrã do robô.</p>
+            <h2>Teclado</h2>
+            <ul>
+                <li><kbd>Tab</kbd>: passar para o botão seguinte</li>
+                <li><kbd>Espaço</kbd> ou <kbd>Enter</kbd>: escolher</li>
+                <li><kbd>Delete</kbd> ou <kbd>Backspace</kbd>: tirar o último passo</li>
+            </ul>
+        </aside>
 
         <!-- Zona de mensagens. O leitor de ecrã lê em voz alta tudo o que o jogo escreve aqui. -->
         <div id="mensagens" class="so-leitor" role="alert" aria-live="assertive"></div>
