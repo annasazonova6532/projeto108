@@ -1,6 +1,6 @@
 // Frases que o jogo diz ao leitor de ecrã (VoiceOver, NVDA).
-// No ecrã não aparece texto. Para mudar uma frase, muda-se só aqui.
-// (O título e as instruções iniciais estão no index.html.)
+// Estas frases não aparecem no ecrã. Para mudar uma frase, muda-se só aqui.
+// (O título e as instruções que se veem no painel ao lado do jogo estão no index.html.)
 
 export const TEXTOS = {
     objetivo: 'Objetivo: o robô tem de fazer crescer uma flor cor-de-rosa num vaso.',
@@ -37,6 +37,7 @@ export const TEXTOS = {
     pista: (n, vaso) => `Pista: o passo ${n} é ${vaso}.`,
     certo: 'Conseguiste! Primeiro a semente, depois a plantinha e no fim a flor.',
     novoJogo: 'Novo jogo.',
+    jogoAcabou: 'Já conseguiste. Para jogar outra vez, carrega em Jogar outra vez.',
 
     // Música
     musicaLigada: 'Música ligada.',

@@ -20,7 +20,7 @@
                 <li>Se te enganares, carrega no caixote do lixo para tirar o último passo.</li>
                 <li>Quando os três passos estiverem escolhidos, carrega no botão com a seta, em cima à direita, para o robô experimentar.</li>
             </ol>
-            <p>Para ouvir o objetivo, carrega no altifalante, no ecrã do robô.</p>
+            <p>Para ouvir o objetivo, carrega no altifalante, no ecrã do robô. Para desligar a música, carrega na nota musical, em cima à esquerda.</p>
             <h2>Teclado</h2>
             <ul>
                 <li><kbd>Tab</kbd>: passar para o botão seguinte</li>
@@ -30,17 +30,20 @@
         </aside>
 
         <!-- Zona de mensagens. O leitor de ecrã lê em voz alta tudo o que o jogo escreve aqui. -->
-        <div id="mensagens" class="so-leitor" role="alert" aria-live="assertive"></div>
+        <div id="mensagens" class="so-leitor" role="alert"></div>
 
         <!-- O Phaser desenha o jogo aqui dentro, num canvas. -->
         <div id="game-container">
             <!-- Camada de botões invisíveis, por cima do desenho.
                  Os botões são criados em src/game/acessibilidade.js, dentro destes grupos.
-                 A ordem dos grupos é a ordem do Tab. -->
+                 A ordem dos grupos é a ordem do Tab: primeiro a música (para a poder desligar logo),
+                 depois o objetivo, os vasos, os passos e os controlos. Assim chega-se ao primeiro vaso
+                 com 3 toques no Tab (antes eram 5). -->
             <div id="camada">
+                <div id="grupo-som" role="group" aria-label="Som"></div>
                 <div id="grupo-objetivo" role="group" aria-label="Objetivo"></div>
-                <div id="grupo-passos" role="group" aria-label="Passos escolhidos"></div>
                 <div id="grupo-tapete" role="group" aria-label="Vasos no tapete"></div>
+                <div id="grupo-passos" role="group" aria-label="Passos escolhidos"></div>
                 <div id="grupo-controlos" role="group" aria-label="Controlos"></div>
             </div>
         </div>

@@ -72,7 +72,7 @@ export class Game extends Scene {
 
         this.botaoApagar = criarBotao('grupo-controlos', TEXTOS.botoes.apagar, SITIOS.apagar, () => this.apagarUltimo(), true);
         this.botaoExecutar = criarBotao('grupo-controlos', TEXTOS.botoes.executar, SITIOS.executar, () => this.executar(), true);
-        this.botaoMusica = criarBotao('grupo-controlos', TEXTOS.botoes.musica, SITIOS.musica, () => this.ligarOuDesligarMusica());
+        this.botaoMusica = criarBotao('grupo-som', TEXTOS.botoes.musica, SITIOS.musica, () => this.ligarOuDesligarMusica());
         this.botaoMusica.setAttribute('aria-pressed', 'true');
         this.botaoRecomecar = criarBotao('grupo-controlos', TEXTOS.botoes.recomecar, SITIOS.recomecar, () => this.recomecar());
         this.botaoRecomecar.hidden = true;
@@ -139,7 +139,11 @@ export class Game extends Scene {
     // ondeDizer = botão que recebe a frase «Tiraste…» (usado no atalho do teclado).
     // Sem ele, a frase vai para o botão que tem o foco.
     tirar (i, ondeDizer = null) {
-        if (this.aVerificar || this.ganhou) return;
+        if (this.aVerificar) return;
+        if (this.ganhou) {
+            this.avisarQueAcabou(ondeDizer);
+            return;
+        }
         const vaso = this.passos[i];
         if (!vaso) {
             dizer(TEXTOS.passoVazioAoCarregar(i + 1));
@@ -166,7 +170,11 @@ export class Game extends Scene {
     // porAtalho = true quando vem da tecla Delete ou Backspace: o foco vai para o botão Apagar,
     // para a criança ouvir o que tirou e poder continuar a apagar dali.
     apagarUltimo (porAtalho = false) {
-        if (this.aVerificar || this.ganhou) return;
+        if (this.aVerificar) return;
+        if (this.ganhou) {
+            this.avisarQueAcabou(porAtalho ? this.botaoApagar : null);
+            return;
+        }
         if (this.passos.length === 0) {
             if (porAtalho) focarComFrase(this.botaoApagar, TEXTOS.nadaParaApagar);
             else dizer(TEXTOS.nadaParaApagar);
@@ -178,7 +186,11 @@ export class Game extends Scene {
     // ---------- O robô verifica os passos ----------
 
     executar () {
-        if (this.aVerificar || this.ganhou) return;
+        if (this.aVerificar) return;
+        if (this.ganhou) {
+            this.avisarQueAcabou();
+            return;
+        }
         const faltam = TOTAL - this.passos.length;
         if (faltam > 0) {
             dizer(TEXTOS.faltamPassos(faltam));
@@ -269,6 +281,13 @@ export class Game extends Scene {
         this.atualizar();
         this.mostrarObjetivo();
         focarComFrase(this.vasos[0].botao, TEXTOS.novoJogo + ' ' + TEXTOS.objetivo);
+    }
+
+    // Depois de ganhar, os botões dos passos, Apagar e Executar já não fazem nada.
+    // Em vez de ficarem calados, dizem que o jogo acabou e como recomeçar.
+    avisarQueAcabou (ondeDizer = null) {
+        if (ondeDizer) focarComFrase(ondeDizer, TEXTOS.jogoAcabou);
+        else dizer(TEXTOS.jogoAcabou);
     }
 
     // ---------- Ajudas ----------
